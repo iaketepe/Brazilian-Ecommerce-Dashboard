@@ -1,4 +1,4 @@
-from dash import Dash, html, dcc, Output, Input, State, ctx, Patch
+from dash import Dash, html, dcc, Output, Input, State, ctx, Patch, _dash_renderer
 from app.visualizer import visualizer
 from waitress import serve
 from dotenv import dotenv_values
@@ -8,6 +8,8 @@ from dash_iconify import DashIconify
 
 config = dotenv_values(".env")
 MODE = config.get("MODE")
+
+_dash_renderer._set_react_version("19.2.4")
 
 app = Dash(__name__, suppress_callback_exceptions=True)
 #"Source Sans", sans-serif background-color: rgb(14, 17, 23);
@@ -809,12 +811,14 @@ def get_model_evals():
 
 if __name__ == '__main__':
     if MODE == "main":
+       app.enable_dev_tools(debug=False)
        serve(
             app,
             host='0.0.0.0',
             port=8050,
             threads=8
         )
+
     else:
         app.run(
             debug=True,
