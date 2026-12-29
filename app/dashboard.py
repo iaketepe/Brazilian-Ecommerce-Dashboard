@@ -1,13 +1,14 @@
 from dash import Dash, html, dcc, Output, Input, State, ctx, Patch, _dash_renderer
 from app.visualizer import visualizer
 from waitress import serve
+import os
 from dotenv import dotenv_values
 import dash_ag_grid as dag
 import dash_mantine_components as dmc
 from dash_iconify import DashIconify
 
 config = dotenv_values(".env")
-MODE = config.get("MODE")
+MODE = os.getenv("MODE", config.get("MODE"))
 
 _dash_renderer._set_react_version("19.2.4")
 
