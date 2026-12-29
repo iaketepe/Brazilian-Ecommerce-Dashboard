@@ -20,7 +20,7 @@ class Act2:
         self.geo_distributions = gd
 
     def sellers_distribution(self):
-        fig = px.choropleth_mapbox(
+        fig = px.choropleth_map(
             data_frame=self.geo_distributions,
             geojson=geojson_dict,
             locations='name',
@@ -30,7 +30,7 @@ class Act2:
             title='Geographic Distribution of Olist Sellers Across Brazil',
             color='seller_count',
             color_continuous_scale="blues",
-            mapbox_style='carto-positron',
+            map_style='carto-positron',
             zoom=4,
             center={"lat": -15.78, "lon": -47.93},
             opacity=0.8
@@ -38,7 +38,7 @@ class Act2:
         return fig
 
     def customers_distribution(self):
-        fig = px.choropleth_mapbox(
+        fig = px.choropleth_map(
             data_frame=self.geo_distributions,
             geojson=geojson_dict,
             locations='name',
@@ -48,7 +48,7 @@ class Act2:
             title='Geographic Distribution of Olist Customers Across Brazil',
             color='customer_count',
             color_continuous_scale="greens",
-            mapbox_style='carto-positron',
+            map_style='carto-positron',
             zoom=4,
             center={"lat": -15.78, "lon": -47.93},
             opacity=0.8
@@ -56,7 +56,7 @@ class Act2:
         return fig
 
     def seller_review_score_by_state(self):
-        fig = px.choropleth_mapbox(
+        fig = px.choropleth_map(
             data_frame=self.geo_distributions,
             geojson=geojson_dict,
             locations='name',
@@ -72,7 +72,7 @@ class Act2:
                 [1.0, 'darkgreen']
             ],
             color_continuous_midpoint=2.5,
-            mapbox_style='carto-positron',
+            map_style='carto-positron',
             zoom=4,
             center={"lat": -15.78, "lon": -47.93},
             opacity=0.8
